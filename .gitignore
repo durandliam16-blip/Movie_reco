@@ -1,0 +1,9 @@
+# Ignore SQLite
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqbpro
+
+# Divers
+archive/

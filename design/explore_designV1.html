@@ -1,0 +1,170 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Spline+Sans%3Awght%40400%3B500%3B700"
+    />
+
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+  <body>
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-[#231e10] dark justify-between group/design-root overflow-x-hidden"
+      style='font-family: "Spline Sans", "Noto Sans", sans-serif;'
+    >
+      <div>
+        <div class="flex items-center bg-[#231e10] p-4 pb-2 justify-between">
+          <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pl-12">My Movies - test
+            <button
+              class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 bg-transparent text-white gap-2 text-base font-bold leading-normal tracking-[0.015em] min-w-0 p-0"
+            >
+              <div class="text-white" data-icon="Plus" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path>
+                </svg>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="px-4 py-3">
+          <label class="flex flex-col min-w-40 h-12 w-full">
+            <div class="flex w-full flex-1 items-stretch rounded-xl h-full">
+              <div
+                class="text-[#ccbc8e] flex border-none bg-[#4a3f21] items-center justify-center pl-4 rounded-l-xl border-r-0"
+                data-icon="MagnifyingGlass"
+                data-size="24px"
+                data-weight="regular"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+                </svg>
+              </div>
+              <input
+                placeholder="Search for a movie"
+                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-xl text-white focus:outline-0 focus:ring-0 border-none bg-[#4a3f21] focus:border-none h-full placeholder:text-[#ccbc8e] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                value=""
+              />
+            </div>
+          </label>
+        </div>
+        <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Already Seen</h2>
+        <div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+          <div class="flex items-stretch p-4 gap-3">
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDks1FyLsmMsf0RBD_NWekLILD-zH0Rquvg5R9oZapvnowJFiwoMsC2Q1qY-SsAikJ1Bw1lUp1j3WGr5TZL3Y4k1i0lHuu8pslfCxi9WDHonbvqtvUj_l5Gb-1DjKtps7TQLcn8OcFjdxNL-7BSwA_zZNgf2albLG5sQnlxTKslQcq78MpOBBirABHuTexfLUsavpyjVHZmBgXOrSQzakn-Z3cs0f3AqpUvR-FO7EW1WL1HnC0IBGIQL-Fh6X_PeVAOq3g7ngg46X0");'
+              ></div>
+              <p class="text-white text-base font-medium leading-normal">The Grand Budapest Hotel</p>
+            </div>
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0llCEId4OgbKa6YZFsHinizYd30QlgwA3SfXKKNDl-vFrgcgaXJrwxnpoTgQ5GPOmw4t93NljuvK2JWbNOGMoEx2-Pxu9Z4XCdol1HoxPppmmh30CuVEL0UR3Ga7z2RRbYu7L6z4EUSqfh8avCntgfJo-dLEWnxxn0NEhvsJy8_NDBhQ9RzJQ9J9MfnS9jkc28O3Fg_RxJ9El11hOC7zTXrldcQVGO7JT1QAnIoTCYmRDR7LI-uMXgHcbhDv9lsnE-JMFsbVYn8M");'
+              ></div>
+              <p class="text-white text-base font-medium leading-normal">Parasite</p>
+            </div>
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAqthGb66EsJ5lEJEgEUFqYJgZ4SksNzXs8wjGjRbc-iTGx3Hz1lN4maSsG4c4hkJaGpD3WC9sGSPrEbIyryLDicx8c19ZiVTG3hEwW3Or_3DXyyuPUs0oeDBJtUEM3KZriW3GSxCSTSblfceDbY_GJyUExglw-ysADEq5wmpeG3YIAjhDDKY-iva5E-ThzkxYOr5AE9pvSSiVO35m9pn4kDRXumATh12-muuywahOpG06oEVB0RhVPSrxlmHcl7HakrdUvlMyV3eE");'
+              ></div>
+              <p class="text-white text-base font-medium leading-normal">Inception</p>
+            </div>
+          </div>
+        </div>
+        <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">To Watch</h2>
+        <div class="flex overflow-y-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+          <div class="flex items-stretch p-4 gap-3">
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0nE7sT_I-pC0uD5xbL-bTVZSmgYt1GhhZiR-ppLOQw-iApW_IkGug6zEnHmupiGbqLcqLeMywTjyDassoIEBK7vCq9weTA20NFYslE-RpeRJYhZsH5LL4CVyFNQexOs1153e21Qm462FA_WPokSNWNE2rz2Q6qCs_2hL3NcPTeOWb2QdtwlXs1THka-l2F4E2mU8GWys1uLck9kHwxfqzUQFIt18g7WPZwydqOnkFSaoBIZb2Rv26SPsc668LC-65cBYBdSQ0mrk");'
+              ></div>
+              <p class="text-white text-base font-medium leading-normal">The Shawshank Redemption</p>
+            </div>
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAkcbXdr1-GSZgGfO-fKi7FNZJwJ2IP5jdZvFL3WGhs6VSlHga1NwHQtqifTC2NKdGQ34JHuXZFHr0uM5O6yQsAcpWAOW-G3F97oWAEoOawthH9yrFAaMdA79obs_4gueCnBtLw5DKNdNOKVyV6MzuAK3Im4_JohTuQb9FXFO0_Y_V2w3wqs3vZMHJeg1NpR8yIbZgbQs3aGTn4JCAemC4yGSwOz6e8onbpYqfZ9rhKGT9Bi76hCafaeQbpNkLeQT7UrBFi1uhK4-w");'
+              ></div>
+              <p class="text-white text-base font-medium leading-normal">Pulp Fiction</p>
+            </div>
+            <div class="flex h-full flex-1 flex-col gap-4 rounded-lg min-w-40">
+              <div
+                class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-xl flex flex-col"
+                style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDJQ8D4WcPmYNO1XTs5bW2VC0Lbt0-68RgasPNg0w7sZbHixnGtTCNRtVFCgj8_dp0n_IRA7Pu5B5dJQJ8hQX5QhGbsN5RMboJ2HXhx9fmfDNtBtFFDJy-ZJ54dlY7DCWV1M3_CaOXS5SHHfAVl2uMnLaChyCPsePc6Hsu4KbK0UqP21jQrx7i_L4WhSSRFRNLISR7cUDUG2RWia1GUZ4jIVf6O7eml0nQNx-hGUqY8X531zNUBxrKMkajbAOoqZ4kMAjqCep5P8Gk");'
+              ></div>
+              <p class="text-white text-base font-medium leading-normal">The Dark Knight</p>
+            </div>
+          </div>
+        </div>
+        <h2 class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">My Favorite Genres</h2>
+        <div class="grid grid-cols-[repeat(auto-fit,minmax(158px,1fr))] gap-3 p-4">
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB8lJvhjhR6AYtKHkzRJTKoVLJud-08XmXvoF9aPs3C0LKz-Ce4-DhYSHN0Iv659UUt0ipSsRLiv1FDmUzHTx8r-F4QMq1PZf9E01T0lx-uNhqVnRbPwJfih7JumvaBa7JxIW6LeyQfusUtvB45hiHoOEFJP8fCJrD_3UUaJhAKUIfqCwlsiwwC-ET8UshK4Mg_jdOQL3m3BuMr6DqCI857AgO-ZcvQSyB4E-zL2FouhM7l3Mnj6j0MrvQGwJzonSDUu4uO4PyJDz0");'
+            ></div>
+            <p class="text-white text-base font-medium leading-normal">Drama</p>
+          </div>
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAi9WaQb5H52gYLO5LNbQia0AUBmeHF9kHe_vndQi8Ocffv1EcA3oRVKh0gOzV0zc1z5ORJPRp2pcA_jgIC0aO5mweeG0PRdM2otaYtRRf3w35HJmAIJ0jkQRHLQtS0o0eLUZswSgTpx7leAXIzKgPnRzalikkcRQTMRjRLkI6MweAjbCl09EUvOzrmhGp_2mPQvpOtjZLPB135BM-p7-w3bTvRcRawidhqZ40XBdy6eLb50g56qv7M0LoeAwuFGnmblDlt2oTobLs");'
+            ></div>
+            <p class="text-white text-base font-medium leading-normal">Comedy</p>
+          </div>
+          <div class="flex flex-col gap-3 pb-3">
+            <div
+              class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl"
+              style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDPIxeySAWPcTC9wqkkZXXUytoXbQvNb5rdj9ytZ4nlFnZa20l5ABbbLw69MUMQJOQfe5FxDlcZsx0kDeKebTZZT2MZpjHZgJ1o1fl5LzNvH8ouLGJFVmaSWHdDVKqUhzuBN55JkTCmTNVAEzlxILWXwPea5NkHMU2xU3rAeGaaQ48Adfcju5FZU16mK6mpjELrIiyzP0abvbgp2Q7SD8IzyqnkuqqkSzIBHz6wkTwJTPp2WqA5ox0ZxXPpcOlpojTh7-DGbEdV4lI");'
+            ></div>
+            <p class="text-white text-base font-medium leading-normal">Action</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="flex gap-2 border-t border-[#4a3f21] bg-[#352d18] px-4 pb-3 pt-2">
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]" href="#">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="FilmSlate" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-[#ccbc8e] text-xs font-medium leading-normal tracking-[0.015em]">Discover</p>
+          </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+            <div class="text-white flex h-8 items-center justify-center" data-icon="FilmSlate" data-size="24px" data-weight="fill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM136.44,54.72,164.57,71l-58.9,15.55L77.55,70.27ZM208,200H48V120H208v80Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">My Movies</p>
+          </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]" href="#">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-[#ccbc8e] text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+          </a>
+        </div>
+        <div class="h-5 bg-[#352d18]"></div>
+      </div>
+    </div>
+  </body>
+</html>

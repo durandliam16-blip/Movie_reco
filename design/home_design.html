@@ -1,0 +1,108 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stitch App</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&family=Noto+Sans:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;700;800"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+
+  <body
+    class="bg-[#231e10] text-white flex flex-col items-center justify-between min-h-screen"
+    style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'>
+    
+    <!-- Header -->
+    <header class="w-full text-center mt-10">
+      <h1 class="text-3xl font-extrabold text-[#ccbc8e] tracking-tight mb-2">Echo Cine</h1>
+      <br>
+      <p class="text-gray-300 text-sm max-w-md mx-auto">
+        All tools about movies that you need, <br> in one place.
+      </p>
+    </header> 
+    <br>
+
+    <main class="flex-1 flex flex-col items-center justify-center gap-6 px-4 w-full max-w-sm">
+
+      <!-- Recommandation -->
+      <a
+        href="#"
+        onclick="window.location.href = PAGES.RECO"
+        class="w-full bg-[#2e2713] rounded-2xl p-4 shadow-md flex items-center justify-between hover:bg-[#3a3219] transition">
+        <div class="flex items-center gap-3">
+          <div class="text-[#ccbc8e]" data-icon="FilmSlate" data-size="28px" data-weight="regular">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"
+              ></path>
+            </svg>
+          </div>
+          <span class="font-semibold text-lg">Recommandation</span>
+        </div>
+        <span class="text-[#ccbc8e]">&rsaquo;</span>
+      </a>
+
+      <!-- Discover -->
+      <a
+        href="#"
+        onclick="window.location.href = PAGES.EXPLORE"
+        class="w-full bg-[#2e2713] rounded-2xl p-4 shadow-md flex items-center justify-between hover:bg-[#3a3219] transition">
+        <div class="flex items-center gap-3">
+          <div class="text-[#ccbc8e]" data-icon="BookmarkSimple" data-size="28px" data-weight="regular">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M200,24H56A16,16,0,0,0,40,40V216a8,8,0,0,0,12.47,6.63L128,176.56l75.53,46.07A8,8,0,0,0,216,216V40A16,16,0,0,0,200,24Zm0,184-67.53-41.21a8,8,0,0,0-8.94,0L56,208V40H200Z"/>
+          </svg>
+        </div>
+          <span class="font-semibold text-lg">Explore</span>
+        </div>
+        <span class="text-[#ccbc8e]">&rsaquo;</span>
+      </a>
+
+      <!-- Analytics -->
+      <a
+        href="#"
+        onclick="window.location.href = PAGES.ANALYTICS"
+        class="w-full bg-[#2e2713] rounded-2xl p-4 shadow-md flex items-center justify-between hover:bg-[#3a3219] transition">
+        <div class="flex items-center gap-3">
+          <div class="text-[#ccbc8e]" data-icon="ChartBar" data-size="28px" data-weight="regular">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M208,208H48V48a8,8,0,0,0-16,0V216a8,8,0,0,0,8,8H216a8,8,0,0,0,0-16ZM88,184a8,8,0,0,0,8-8V120a8,8,0,0,0-16,0v56A8,8,0,0,0,88,184Zm48,0a8,8,0,0,0,8-8V88a8,8,0,0,0-16,0v88A8,8,0,0,0,136,184Zm48,0a8,8,0,0,0,8-8V152a8,8,0,0,0-16,0v24A8,8,0,0,0,184,184Z"
+              ></path>
+            </svg>
+          </div>
+          <span class="font-semibold text-lg">Analytics</span>
+        </div>
+        <span class="text-[#ccbc8e]">&rsaquo;</span>
+      </a>
+
+
+      <!-- Profile -->
+      <a
+        href="#"
+        onclick="window.location.href = PAGES.PROFIL"
+        class="w-full bg-[#2e2713] rounded-2xl p-4 shadow-md flex items-center justify-between hover:bg-[#3a3219] transition">
+        <div class="flex items-center gap-3">
+          <div class="text-[#ccbc8e]" data-icon="UserCircle" data-size="28px" data-weight="regular">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M128,24A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm0,32a32,32,0,1,1-32,32A32,32,0,0,1,128,56ZM64,192a64,64,0,0,1,128,0Z"
+              ></path>
+            </svg>
+          </div>
+          <span class="font-semibold text-lg">Profil</span>
+        </div>
+        <span class="text-[#ccbc8e]">&rsaquo;</span>
+      </a>
+
+      <br>
+      <script src="config.js"></script>
+    </main>
+    <footer class="text-[#ccbc8e] text-sm mb-6 opacity-80">© 2025 Diverse.dev.app</footer>
+  </body>
+</html>

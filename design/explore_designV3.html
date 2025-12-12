@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore — Movie Recommender</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;500&display=swap"
+      rel="stylesheet"/>
+    <style>
+      body {
+        background-color: #1d180b;
+        font-family: "Poppins", sans-serif;
+      }
+    </style>
+  </head>
+
+  <body class="text-white flex flex-col min-h-screen">
+
+   <!-- Header -->
+    <div class="flex items-center justify-between p-4 bg-[#231e10]">
+      <div
+        class="text-white flex items-center cursor-pointer hover:text-[#ccbc8e] transition"
+        href="#" onclick="window.location.href = PAGES.HOME">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
+          <path
+            d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/>
+        </svg>
+      </div>
+      <h1 class="text-white text-xl font-bold font-[Cinzel] absolute left-1/2 transform -translate-x-1/2">
+        Explore
+      </h1>
+      <div class="w-6"></div> <!-- Placeholer for spacing -->
+    </div>
+
+    <!-- Content -->
+    <main class="flex flex-col px-6 py-8 space-y-8">
+
+      <!-- Search bar -->
+      <section>
+        <div class="relative mb-4">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2"
+            stroke="#ccbc8e"
+            class="absolute left-3 top-2.5 w-5 h-5">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/>
+          </svg>
+          <input
+            id="movieSearch"
+            type="text"
+            placeholder="Search for a movie in our database..."
+            class="w-full pl-10 pr-3 py-2 bg-[#3a3219] text-white text-sm rounded-lg border border-[#ccbc8e]/40 focus:border-[#ccbc8e] focus:outline-none placeholder-gray-400"
+            oninput="searchInDatabase()"/>
+        </div>
+        <!-- Results -->
+        <div id="dbResults" class="space-y-2"></div>
+      </section>
+
+      <!-- Watchlist -->
+      <section>
+        <h2 class="text-[#ccbc8e] text-lg font-semibold mb-2">🎬 Watchlist</h2>
+        <select
+          id="watchlistSelect"
+          class="w-full bg-[#2e2713] text-white p-3 rounded-lg border border-[#4a3f21] focus:outline-none"
+        ></select>
+      </section>
+
+      <!-- Custom list -->
+      <section>
+        <h2 class="text-[#ccbc8e] text-lg font-semibold mb-2">📝 My Custom List</h2>
+        <div class="flex gap-2 mb-3">
+          <input
+            id="customInput"
+            type="text"
+            placeholder="Add a movie title..."
+            class="flex-1 bg-[#2e2713] text-white p-3 rounded-lg border border-[#4a3f21] focus:outline-none"/>
+          <button
+            onclick="addCustomMovie()"
+            class="bg-[#ccbc8e] text-black font-semibold px-4 rounded-lg hover:bg-[#e5d6a8] transition">
+            Add
+          </button>
+        </div>
+        <ul id="customList" class="space-y-2"></ul>
+      </section>
+
+      <!-- share button -->
+      <section class="flex flex-col items-center mt-6 space-y-2">
+        <button
+          onclick="shareList()"
+          class="bg-[#4a3f21] px-6 py-2 rounded-lg text-white hover:bg-[#5b4a28] transition"
+        >
+          📤 Share
+        </button>
+      </section>
+
+      <!-- Last reco -->
+      <section class="mt-8 border-t border-[#4a3f21] pt-6">
+        <h2 class="text-[#ccbc8e] text-lg font-semibold mb-3">🕒 Last Recommendation</h2>
+        <div
+          id="lastReco"
+          class="bg-[#2e2713] rounded-xl p-4 flex items-center gap-4 transition">
+          <img id="recoPoster" src="" alt="" class="w-20 h-28 object-cover rounded-lg border border-[#4a3f21]" />
+          <div>
+            <p id="recoTitle" class="text-white font-semibold text-lg"></p>
+            <p id="recoInfo" class="text-gray-400 text-sm"></p>
+          </div>
+        </div>
+      </section>
+      
+<!-- Bottom menu -->
+     <div>
+        <div class="flex gap-2 border-t border-[#4a3f21] bg-[#352d18] px-4 pb-3 pt-2">
+          <a href="#" onclick="window.location.href = PAGES.RECO" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="FilmSlate" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-xs font-medium leading-normal tracking-[0.015em]">Discover</p>
+          </a>
+          <a href="#" onclick="window.location.href = PAGES.EXPLORE" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="BookmarkSimple" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-xs font-medium leading-normal tracking-[0.015em]">Explore</p>
+          </a>
+            <a href="#" onclick="window.location.href = PAGES.ANALYTICS" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+              <div class="flex h-8 items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M216,208H40a8,8,0,0,1,0-16H216a8,8,0,0,1,0,16ZM88,184a8,8,0,0,1-8-8V104a8,8,0,0,1,16,0v72A8,8,0,0,1,88,184Zm40,0a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0v120A8,8,0,0,1,128,184Zm40,0a8,8,0,0,1-8-8V128a8,8,0,0,1,16,0v48A8,8,0,0,1,168,184Z"/>
+                </svg>
+              </div>
+              <p class="text-xs font-medium leading-normal tracking-[0.015em]">Analytics</p>
+            </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#" onclick="window.location.href = PAGES.PROFIL">
+            <div class="text-white flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="fill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+          </a>
+        </div>
+        <div class="h-5 bg-[#352d18]"></div>
+      </div>
+    </div>
+    </main>
+
+    <div class="h-6"></div>
+    <script src="config.js"></script>
+
+    <script>
+      // === Movie Database (ta table principale) ===
+      const movieTable = [
+        { title: "Inception", genre: "Sci-Fi", mood: "Mind-Bending", language: "English" },
+        { title: "The Dark Knight", genre: "Action", mood: "Dark", language: "English" },
+        { title: "La La Land", genre: "Romance", mood: "Dreamy", language: "English" },
+        { title: "Parasite", genre: "Thriller", mood: "Dark", language: "Korean" },
+        { title: "Interstellar", genre: "Sci-Fi", mood: "Epic", language: "English" },
+        { title: "Amélie", genre: "Romance", mood: "Whimsical", language: "French" }
+      ];
+
+      // === Search bar for movie database ===
+      function searchInDatabase() {
+        const query = document.getElementById("movieSearch").value.toLowerCase();
+        const results = document.getElementById("dbResults");
+        results.innerHTML = "";
+
+        if (!query) return;
+
+        const filtered = movieTable.filter((m) =>
+          m.title.toLowerCase().includes(query)
+        );
+
+        if (filtered.length === 0) {
+          results.innerHTML = `<p class="text-gray-500 text-sm">No movie found.</p>`;
+          return;
+        }
+
+        filtered.forEach((movie) => {
+          const div = document.createElement("div");
+          div.className =
+            "bg-[#2e2713] p-3 rounded-lg flex justify-between items-center border border-[#4a3f21]";
+          div.innerHTML = `
+            <span><strong>${movie.title}</strong> <span class="text-gray-400 text-sm">(${movie.genre} • ${movie.language})</span></span>
+            <button onclick="addToWatchlist('${movie.title}')" class="text-[#ccbc8e] text-sm hover:underline">+ Add</button>
+          `;
+          results.appendChild(div);
+        });
+      }
+
+      // === Watchlist (depuis localStorage) ===
+      const watchlist = JSON.parse(localStorage.getItem("watchlist") || "[]");
+      const select = document.getElementById("watchlistSelect");
+      const refreshWatchlist = () => {
+        if (watchlist.length === 0) {
+          select.innerHTML = "<option>No movies in watchlist yet</option>";
+        } else {
+          select.innerHTML = watchlist.map((m) => `<option>${m}</option>`).join("");
+        }
+        localStorage.setItem("watchlist", JSON.stringify(watchlist));
+      };
+
+      function addToWatchlist(title) {
+        if (!watchlist.includes(title)) {
+          watchlist.push(title);
+          refreshWatchlist();
+        }
+      }
+      refreshWatchlist();
+
+      // === Custom list ===
+      let customList = JSON.parse(localStorage.getItem("customList") || "[]");
+      const listEl = document.getElementById("customList");
+
+      function renderCustomList() {
+        listEl.innerHTML = "";
+        if (customList.length === 0) {
+          listEl.innerHTML =
+            '<p class="text-gray-500 text-sm">Your list is empty.</p>';
+        } else {
+          customList.forEach((movie, index) => {
+            const li = document.createElement("li");
+            li.className =
+              "flex justify-between items-center bg-[#2e2713] px-4 py-2 rounded-lg";
+            li.innerHTML = `
+              <span>${movie}</span>
+              <button onclick="removeCustomMovie(${index})" class="text-red-500 hover:text-red-600 text-sm">✕</button>
+            `;
+            listEl.appendChild(li);
+          });
+        }
+        localStorage.setItem("customList", JSON.stringify(customList));
+      }
+
+      function addCustomMovie() {
+        const input = document.getElementById("customInput");
+        const title = input.value.trim();
+        if (title) {
+          customList.push(title);
+          input.value = "";
+          renderCustomList();
+        }
+      }
+
+      function removeCustomMovie(index) {
+        customList.splice(index, 1);
+        renderCustomList();
+      }
+
+      // === Share ===
+      function shareList() {
+        const text = `🎬 My Movie Lists\n\nWatchlist:\n${watchlist.join(
+          ", "
+        )}\n\nMy List:\n${customList.join(", ")}`;
+        navigator.share
+          ? navigator.share({ title: "My Movie List", text })
+          : alert("Share this list:\n\n" + text);
+      }
+
+      // === Last Recommendation ===
+      const lastReco = JSON.parse(localStorage.getItem("lastReco") || "null");
+      if (lastReco) {
+        document.getElementById("recoPoster").src = lastReco.poster || "";
+        document.getElementById("recoTitle").innerText = lastReco.title;
+        document.getElementById("recoInfo").innerText = lastReco.info || "";
+      } else {
+        document.getElementById("lastReco").innerHTML =
+          '<p class="text-gray-500 text-sm">No recent recommendation yet.</p>';
+      }
+
+      renderCustomList();
+    </script>
+  </body>
+</html>

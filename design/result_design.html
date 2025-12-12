@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Movie Recommendation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: #5e4f2a; font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="text-white flex flex-col min-h-screen justify-between">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between p-4 bg-[#231e10] relative">
+    <div class="text-white flex items-center cursor-pointer hover:text-[#ccbc8e] transition"
+         onclick="window.location.href='stitch_index.html'">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/>
+      </svg>
+    </div>
+    <h1 class="text-white text-xl font-bold font-[Cinzel] absolute left-1/2 transform -translate-x-1/2">
+      Results !
+    </h1>
+    <div class="w-6"></div>
+  </div>
+
+  <!-- Movie Display -->
+  <main class="flex flex-col items-center text-center px-6 py-10 space-y-6">
+    <img id="moviePoster" class="rounded-xl shadow-lg w-64 h-96 object-cover border-4 border-[#ccbc8e]" alt="Movie Poster">
+
+    <div>
+      <h2 id="movieTitle" class="text-2xl font-semibold text-[#ccbc8e] mb-1"></h2>
+      <p id="movieInfo" class="text-gray-400 text-sm"></p>
+      <p id="movieDesc" class="text-gray-300 text-sm mt-3 max-w-md"></p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-8 mt-6">
+      <button onclick="addToWatchlist()" class="w-20 h-12 rounded-full bg-green-600 flex items-center justify-center hover:bg-green-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 256 256">
+          <path d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Z"/>
+        </svg>
+        <p>Save</p>
+      </button>
+
+      <button onclick="markAsSeen()" class="w-20 h-12 rounded-full bg-violet-600 flex items-center justify-center hover:bg-violet-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 256 256">
+          <path d="M128,56C65.82,56,23.05,99.55,8.28,126.66a8,8,0,0,0,0,6.68C23.05,156.45,65.82,200,128,200s104.95-43.55,119.72-66.66a8,8,0,0,0,0-6.68C232.95,99.55,190.18,56,128,56Zm0,120a48,48,0,1,1,48-48A48.05,48.05,0,0,1,128,176Zm0-80a32,32,0,1,0,32,32A32,32,0,0,0,128,96Z"/>
+        </svg>
+        <p>Seen</p>
+      </button>
+
+      <button onclick="nextRecommendation()" class="w-20 h-12 rounded-full bg-red-600 flex items-center justify-center hover:bg-red-700 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 256 256">
+          <path d="M200.49,55.51a12,12,0,0,0-17,0L128,111,72.49,55.51a12,12,0,0,0-17,17L111,128l-55.5,55.49a12,12,0,0,0,17,17L128,145l55.49,55.49a12,12,0,0,0,17-17L145,128l55.49-55.49A12,12,0,0,0,200.49,55.51Z"/>
+        </svg>
+        <p>Next</p>
+      </button>
+    </div>
+  </main>
+
+  <!-- Bottom menu -->
+     <div>
+        <div class="flex gap-2 border-t border-[#4a3f21] bg-[#352d18] px-4 pb-3 pt-2">
+          <a href="stitch_explore.html" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="FilmSlate" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-xs font-medium leading-normal tracking-[0.015em]">Discover</p>
+          </a>
+          <a href="stitch_home.html" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="BookmarkSimple" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-xs font-medium leading-normal tracking-[0.015em]">Discover</p>
+          </a>
+            <a href="stitch_statistics.html" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+              <div class="flex h-8 items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M216,208H40a8,8,0,0,1,0-16H216a8,8,0,0,1,0,16ZM88,184a8,8,0,0,1-8-8V104a8,8,0,0,1,16,0v72A8,8,0,0,1,88,184Zm40,0a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0v120A8,8,0,0,1,128,184Zm40,0a8,8,0,0,1-8-8V128a8,8,0,0,1,16,0v48A8,8,0,0,1,168,184Z"/>
+                </svg>
+              </div>
+              <p class="text-xs font-medium leading-normal tracking-[0.015em]">Analytics</p>
+            </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+            <div class="text-white flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="fill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+          </a>
+        </div>
+        <div class="h-5 bg-[#352d18]"></div>
+      </div>
+    </div>
+
+  <script>
+    // --- Table des films (ta base simplifiée) ---
+    const movieTable = [
+      { title: "Inception", genre: "Sci-Fi", mood: "Mind-Bending", language: "English", info: "Sci-Fi | 2h 28min | 8.8/10", desc: "A thief who enters dreams to plant ideas.", poster: "https://m.media-amazon.com/images/I/71niXI3lxlL._AC_SL1500_.jpg" },
+      { title: "The Dark Knight", genre: "Action", mood: "Dark", language: "English", info: "Action | 2h 32min | 9.0/10", desc: "Batman faces chaos as the Joker terrorizes Gotham.", poster: "https://m.media-amazon.com/images/I/81AJdOIEIhL._AC_SL1500_.jpg" },
+      { title: "La La Land", genre: "Romance", mood: "Dreamy", language: "English", info: "Romance | 2h 8min | 8.0/10", desc: "Two artists fall in love while chasing their dreams.", poster: "https://m.media-amazon.com/images/I/81vLQO+0y-L._AC_SL1500_.jpg" },
+      { title: "Parasite", genre: "Thriller", mood: "Dark", language: "Korean", info: "Thriller | 2h 12min | 8.6/10", desc: "A poor family infiltrates a wealthy household.", poster: "https://m.media-amazon.com/images/I/91dSMhdIzTL._AC_SL1500_.jpg" },
+      { title: "Interstellar", genre: "Sci-Fi", mood: "Epic", language: "English", info: "Sci-Fi | 2h 49min | 8.6/10", desc: "A space team searches for a new home for humanity.", poster: "https://m.media-amazon.com/images/I/71nDPmB4JBL._AC_SL1200_.jpg" },
+      { title: "Amélie", genre: "Romance", mood: "Whimsical", language: "French", info: "Romance | 2h 2min | 8.3/10", desc: "A shy waitress changes the lives of those around her.", poster: "https://m.media-amazon.com/images/I/91WfM0Rbe-L._AC_SL1500_.jpg" }
+    ];
+
+    let index = 0;
+    let filteredMovies = [];
+
+    // --- Récupération des réponses ---
+    const userGenre = localStorage.getItem('genre');
+    const userMood = localStorage.getItem('mood');
+    const userLanguage = localStorage.getItem('language');
+
+    // --- Filtrage de la table ---
+    filteredMovies = movieTable.filter(movie =>
+      (!userGenre || movie.genre === userGenre) &&
+      (!userMood || movie.mood === userMood) &&
+      (!userLanguage || movie.language === userLanguage)
+    );
+
+    // Si aucune correspondance, tout afficher
+    if (filteredMovies.length === 0) filteredMovies = movieTable;
+
+    // --- Mise à jour de l'affichage ---
+    function updateMovie() {
+      const movie = filteredMovies[index];
+      document.getElementById('moviePoster').src = movie.poster;
+      document.getElementById('movieTitle').innerText = movie.title;
+      document.getElementById('movieInfo').innerText = movie.info;
+      document.getElementById('movieDesc').innerText = movie.desc;
+    }
+
+    // --- Actions ---
+    function nextRecommendation() {
+      index = (index + 1) % filteredMovies.length;
+      updateMovie();
+    }
+    function addToWatchlist() {
+      alert(`${filteredMovies[index].title} added to your Watchlist ✅`);
+    }
+    function markAsSeen() {
+      alert(`${filteredMovies[index].title} marked as seen 👁️`);
+    }
+
+    // --- Initialisation ---
+    updateMovie();
+  </script>
+
+</body>
+</html>

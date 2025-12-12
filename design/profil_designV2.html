@@ -1,0 +1,251 @@
+<html>
+  <head>
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+    <link
+      rel="stylesheet"
+      as="style"
+      onload="this.rel='stylesheet'"
+      href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Plus+Jakarta+Sans%3Awght%40400%3B500%3B700%3B800"
+    />
+    <title>Stitch Design</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  </head>
+
+  <body>
+    <!-- Header -->
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col bg-[#231e10] dark justify-between group/design-root overflow-x-hidden"
+      style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'>
+      <div>
+        <div
+        class="text-white flex items-center cursor-pointer hover:text-[#ccbc8e] transition"
+        onclick="window.location.href=PAGES.HOME">
+          <div class="text-white flex size-12 shrink-0 items-center" data-icon="ArrowLeft" data-size="24px" data-weight="regular">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+            </svg>
+          </div>
+          <h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Profile</h2>
+        </div>
+
+        <div class="flex p-4 @container">
+          <div class="flex w-full flex-col gap-4 items-center">
+            <div class="flex gap-4 flex-col items-center">
+
+              <!-- Profil image -->
+              <div class="relative">
+                <img
+                  id="profileImage"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWdZhJXDWdjpCKtKvnKiju-fOXpKkqhVB4sgX_JR_kYbCOJxzTYR-uGTZ9PvZQW2NTX7shgeFyygXfodOy0kV1DsQpDKy0km61z57Vs6KB-uRf3U1QnTvFaqUMNsPQGcHmBAwRWlN3XjT9ccQhyKLzqpA-lq4MqIXnkC8YQmjjwgzWDjwhg5tRGshuasrYq_uEP5LAjxm0FfK6C3_Qs8ODvNi__mHfkVDYeHvw1UR9e2VyzzFX20FgG1oxvq-N4FU_XbetlD6xxdk"
+                  alt="Photo de profil"
+                  class="rounded-full w-32 h-32 object-cover border-4 border-[#ccbc8e]"/>
+                <input type="file" id="fileInput" accept="image/*" class="hidden" />
+                <button
+                  onclick="document.getElementById('fileInput').click()"
+                  class="absolute bottom-0 right-0 bg-[#4a3f21] text-white text-xs px-2 py-1 rounded-full">
+                  ✏️
+                </button>
+              </div>
+
+              <!-- Name -->
+              <div class="flex flex-col items-center justify-center">
+                <p id="userName" class="text-white text-[22px] font-bold leading-tight tracking-[-0.015em] text-center cursor-pointer hover:text-[#ccbc8e] transition-colors" onclick="editUserName()">
+                  <i>Ethan Carter</i>
+                </p>
+                <input type="text" id="userNameInput" class="hidden text-white text-[22px] font-bold leading-tight tracking-[-0.015em] text-center bg-[#4a3f21] border-2 border-[#ccbc8e] rounded px-2 py-1" />
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Connection</h3>
+        <div class="flex flex-col gap-3">
+
+  <!-- Google -->
+  <div
+    onclick="connectWith('google')"
+    class="flex items-center gap-4 bg-[#231e10] px-4 min-h-14 cursor-pointer hover:bg-[#2e2713] transition">
+    <div class="text-white flex items-center justify-center rounded-lg bg-[#4a3f21] shrink-0 size-10">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M224,128a96,96,0,1,1-21.95-61.09,8,8,0,1,1-12.33,10.18A80,80,0,1,0,207.6,136H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128Z"></path>
+      </svg>
+    </div>
+    <p class="text-white text-base font-normal leading-normal flex-1 truncate">Connect with Google</p>
+  </div>
+
+  <!-- Email -->
+  <div
+    onclick="connectWith('email')"
+    class="flex items-center gap-4 bg-[#231e10] px-4 min-h-14 cursor-pointer hover:bg-[#2e2713] transition">
+    <div class="text-white flex items-center justify-center rounded-lg bg-[#4a3f21] shrink-0 size-10">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+        <path
+          d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"
+        ></path>
+      </svg>
+    </div>
+    <p class="text-white text-base font-normal leading-normal flex-1 truncate">Connect with Email</p>
+  </div>
+
+  <!-- Github -->
+  <div
+    onclick="connectWith('github')"
+    class="flex items-center gap-4 bg-[#231e10] px-4 min-h-14 cursor-pointer hover:bg-[#2e2713] transition">
+    <div class="text-white flex items-center justify-center rounded-lg bg-[#4a3f21] shrink-0 size-10">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+        <path
+          d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"
+        ></path>
+      </svg>
+    </div>
+    <p class="text-white text-base font-normal leading-normal flex-1 truncate">Connect with GitHub</p>
+  </div>
+</div>
+
+        <!-- Settings -->
+        <h3 class="text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-2 pt-4">Settings</h3>
+        <div class="flex items-center gap-4 bg-[#231e10] px-4 min-h-14">
+          <div class="text-white flex items-center justify-center rounded-lg bg-[#4a3f21] shrink-0 size-10" data-icon="Gear" data-size="24px" data-weight="regular">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"
+              ></path>
+            </svg>
+          </div>
+          <p
+            onclick="window.location.href=PAGES.SETTINGS"
+            class="text-white text-base font-normal leading-normal flex-1 truncate cursor-pointer hover:text-[#ccbc8e] transition">
+            Application settings
+          </p>
+        </div>
+
+      <!-- Support -->
+      <div class="flex items-center gap-4 bg-[#231e10] px-4 min-h-14 cursor-pointer hover:text-[#ccbc8e]" onclick="window.location.href=PAGES.CONTACT">
+        <div class="text-white flex items-center justify-center rounded-lg bg-[#4a3f21] shrink-0 size-10">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"></path>
+          </svg>
+        </div>
+        <p class="text-white text-base font-normal leading-normal flex-1 truncate">Support</p>
+      </div>
+      <br>
+
+      <!-- Bottom menu -->
+      <div>
+        <div class="flex gap-2 border-t border-[#4a3f21] bg-[#352d18] px-4 pb-3 pt-2">
+          <a href="#" onclick="window.location.href = PAGES.RECO" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="FilmSlate" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07-22.62,6L147.42,51.83Zm-66.69,17.6,28.12,16.24-36.94,9.75L88.53,67.37Zm-79.4,44.62-6-22.08,26.5-7L94.69,89.4ZM208,200H48V120H208v80Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-xs font-medium leading-normal tracking-[0.015em]">Discover</p>
+          </a>
+          <a href="#" onclick="window.location.href = PAGES.EXPLORE" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+            <div class="text-[#ccbc8e] flex h-8 items-center justify-center" data-icon="BookmarkSimple" data-size="24px" data-weight="regular">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M184,32H72A16,16,0,0,0,56,48V224a8,8,0,0,0,12.24,6.78L128,193.43l59.77,37.35A8,8,0,0,0,200,224V48A16,16,0,0,0,184,32Zm0,177.57-51.77-32.35a8,8,0,0,0-8.48,0L72,209.57V48H184Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-xs font-medium leading-normal tracking-[0.015em]">Explore</p>
+          </a>
+            <a href="#" onclick="window.location.href = PAGES.ANALYTICS" class="flex flex-1 flex-col items-center justify-end gap-1 text-[#ccbc8e]">
+              <div class="flex h-8 items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M216,208H40a8,8,0,0,1,0-16H216a8,8,0,0,1,0,16ZM88,184a8,8,0,0,1-8-8V104a8,8,0,0,1,16,0v72A8,8,0,0,1,88,184Zm40,0a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0v120A8,8,0,0,1,128,184Zm40,0a8,8,0,0,1-8-8V128a8,8,0,0,1,16,0v48A8,8,0,0,1,168,184Z"/>
+                </svg>
+              </div>
+              <p class="text-xs font-medium leading-normal tracking-[0.015em]">Analytics</p>
+            </a>
+          <a class="just flex flex-1 flex-col items-center justify-end gap-1 rounded-full text-white" href="#">
+            <div class="text-white flex h-8 items-center justify-center" data-icon="User" data-size="24px" data-weight="fill">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                <path
+                  d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12c15.23-26.33,38.7-45.21,66.09-54.16a72,72,0,1,1,73.66,0c27.39,8.95,50.86,27.83,66.09,54.16A8,8,0,0,1,230.93,220Z"
+                ></path>
+              </svg>
+            </div>
+            <p class="text-white text-xs font-medium leading-normal tracking-[0.015em]">Profile</p>
+          </a>
+        </div>
+        <div class="h-5 bg-[#352d18]"></div>
+      </div>
+    </div>
+    <script src="config.js"></script>
+
+    <!-- Javascipt code -->
+    <script>
+      const fileInput = document.getElementById('fileInput');
+      const profileImage = document.getElementById('profileImage');
+
+      fileInput.addEventListener('change', (event) => {
+        const file = event.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            profileImage.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    </script>
+    <script>
+      // Gestion du nom d'utilisateur
+      const userName = document.getElementById('userName');
+      const userNameInput = document.getElementById('userNameInput');
+
+      function editUserName() {
+        // Masquer le nom et afficher l'input
+        userName.classList.add('hidden');
+        userNameInput.classList.remove('hidden');
+        userNameInput.value = userName.textContent.trim();
+        userNameInput.focus();
+        userNameInput.select();
+      }
+
+      function saveUserName() {
+        const newName = userNameInput.value.trim();
+        if (newName) {
+          userName.innerHTML = '<i>' + newName + '</i>';
+        }
+        // Réafficher le nom et masquer l'input
+        userNameInput.classList.add('hidden');
+        userName.classList.remove('hidden');
+      }
+
+      // Sauvegarder avec Enter
+      userNameInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          saveUserName();
+        }
+      });
+
+      // Sauvegarder en cliquant en dehors
+      userNameInput.addEventListener('blur', () => {
+        saveUserName();
+      });
+    </script>
+    <script>
+      function connectWith(provider) {
+        switch (provider) {
+          case 'google':
+            window.location.href = '/auth/google'; // ex: redirection backend Google OAuth
+            break;
+          case 'email':
+            window.location.href = '/auth/email'; // vers ta page d’inscription/connexion par email
+            break;
+          case 'github':
+            window.location.href = '/auth/github'; // GitHub OAuth
+            break;
+          default:
+            console.error('Unknown provider:', provider);
+        }
+      }
+    </script>
+  </body>
+</html>
