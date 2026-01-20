@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Vidéothèque</title>
+    <style>
+        /* ============================================================
+           STYLES GÉNÉRAUX
+           ============================================================ */
+        body { 
+            font-family: sans-serif; 
+            max-width: 1000px;  /* Limite la largeur du contenu à 1000px */
+            margin: 20px auto;  /* Centre la page avec des marges de 20px en haut/bas */
+            padding: 20px;      /* Espace intérieur */
+            background-color: #f4f7f6; /* Couleur de fond légère */
+        }
+        
+        .container { 
+            background: white;           /* Fond blanc pour le container */
+            padding: 20px;               /* Espace intérieur */
+            border-radius: 8px;          /* Coins arrondis */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Ombre légère */
+        }
+        
+        h1, h2 { color: #333; } /* Couleur foncée pour les titres */
+        
+        /* ============================================================
+           STYLES DU FORMULAIRE
+           ============================================================ */
+        .form-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr;  /* Deux colonnes de même taille */
+            gap: 15px;                       /* Espace entre les éléments */
+            margin-bottom: 20px; 
+        }
+        
+        input, select { 
+            padding: 10px;                /* Espace intérieur */
+            border: 1px solid #ddd;       /* Bordure grise fine */
+            border-radius: 4px;           /* Coins légèrement arrondis */
+            width: 100%;                  /* Prend toute la largeur */
+            box-sizing: border-box;       /* Inclut le padding dans la largeur */
+        }
+        
+        .full-width { grid-column: span 2; } /* Occupe 2 colonnes (largeur complète) */
+        
+        button { 
+            padding: 10px 20px;  /* Espace intérieur */
+            cursor: pointer;     /* Curseur en forme de pointeur au survol */
+            border: none;        /* Pas de bordure */
+            border-radius: 4px;  /* Coins arrondis */
+            font-weight: bold;   /* Texte en gras */
+        }
+        
+        /* Styles des différents boutons */
+        .btn-add { background-color: #28a745; color: white; }         /* Bouton vert pour "Ajouter" */
+        .btn-refresh { background-color: #007bff; color: white; margin-bottom: 20px; } /* Bleu pour "Actualiser" */
+        .btn-delete { background-color: #dc3545; color: white; padding: 5px 10px; }   /* Rouge pour "Supprimer" */
+        .btn-edit { background-color: #ffc107; color: black; padding: 5px 10px; margin-right: 5px; } /* Orange pour "Modifier" */
+
+        /* ============================================================
+           STYLES DU TABLEAU
+           ============================================================ */
+        table { 
+            width: 100%;         /* Prend toute la largeur */
+            border-collapse: collapse; /* Fusionne les bordures */
+            margin-top: 20px;    /* Marge en haut */
+            background: white;   /* Fond blanc */
+        }
+        
+        th, td { 
+            border: 1px solid #ddd;  /* Bordure grise autour de chaque cellule */
+            padding: 12px;            /* Espace intérieur */
+            text-align: left;         /* Alignement à gauche */
+        }
+        
+        th { background-color: #f8f9fa; } /* Fond clair pour l'en-tête */
+        
+        tr:hover { background-color: #f1f1f1; } /* Couleur au survol de la ligne */
+        
+        /* ============================================================
+           STYLES DES MESSAGES D'ÉTAT (succès/erreur)
+           ============================================================ */
+        .status { 
+            padding: 10px;              /* Espace intérieur */
+            margin-bottom: 20px;        /* Marge en bas */
+            border-radius: 4px;         /* Coins arrondis */
+            display: none;              /* Caché par défaut */
+        }
+        
+        .success { 
+            background: #d4edda;        /* Fond vert clair */
+            color: #155724;             /* Texte vert foncé */
+            display: block;             /* Visible */
+        }
+        
+        .error { 
+            background: #f8d7da;        /* Fond rouge clair */
+            color: #721c24;             /* Texte rouge foncé */
+            display: block;             /* Visible */
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- TITRE PRINCIPAL -->
+    <h1>🎬 Gestion de la Vidéothèque</h1>
+
+    <!-- ZONE DE MESSAGE (succès ou erreur) -->
+    <div id="status" class="status"></div>
+
+    <!-- FORMULAIRE D'AJOUT/MODIFICATION DE FILM -->
+    <div id="form-container">
+        <!-- Le titre change selon le mode (création ou modification) -->
+        <h2 id="form-title">Ajouter un nouveau film</h2>
+        
+        <!-- Formulaire avec grille de 2 colonnes -->
+        <div class="form-grid">
+            <!-- Champ 1 : ID du film -->
+            <input type="text" id="idmovies" placeholder="ID (ex: tt001)" required>
+            
+            <!-- Champ 2 : Titre du film -->
+            <input type="text" id="titleV2" placeholder="Titre Principal" required>
+            
+            <!-- Champ 3 : Catégorie -->
+            <input type="text" id="categorie" placeholder="Catégorie (movie, tvSeries...)">
+            
+            <!-- Champ 4 : Année -->
+            <input type="number" id="date" placeholder="Année (ex: 2024)">
+            
+            <!-- Champ 5 : Durée -->
+            <input type="number" id="duration" placeholder="Durée (min)">
+            
+            <!-- Champ 6 : Genres -->
+            <input type="text" id="genres" placeholder="Genres (Action, Drama...)">
+            
+            <!-- Champ 7 : Note -->
+            <input type="number" step="0.1" id="rating" placeholder="Note /10">
+            
+            <!-- Champ 8 : Nombre de votes -->
+            <input type="number" id="votes" placeholder="Nombre de votes">
+            
+            <!-- Bouton de soumission (crée ou modifie le film) -->
+            <button class="btn-add full-width" onclick="saveFilm()" id="submit-btn">Créer le film en DB</button>
+            
+            <!-- Bouton pour réinitialiser/annuler -->
+            <button class="full-width" onclick="resetForm()" style="background:#6c757d; color:white;">Annuler / Nouveau</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- SECTION : AFFICHAGE DES FILMS -->
+    <h2>Films enregistrés</h2>
+    <div style="display: flex; gap: 10px; align-items: center;">
+        <!-- Bouton pour actualiser la liste -->
+        <button class="btn-refresh" onclick="fetchFilms()">Actualiser la liste</button>
+        
+        <!-- Sélecteur du nombre de films à afficher -->
+        <span>Afficher : </span>
+        <select id="limit" style="width: auto;" onchange="fetchFilms()">
+            <option value="5">5 films</option>
+            <option value="10" selected>10 films</option>
+            <option value="20">20 films</option>
+        </select>
+    </div>
+
+    <!-- TABLEAU : LISTE DES FILMS -->
+    <table id="moviesTable">
+        <thead>
+            <!-- En-tête du tableau -->
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Catégorie</th>
+                <th>Année</th>
+                <th>Note</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <!-- Le corps du tableau est rempli dynamiquement par JavaScript -->
+        <tbody id="moviesList">
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // ============================================================
+    // CONFIGURATION GÉNÉRALE
+    // ============================================================
+    const API_URL = "http://127.0.0.1:8000"; // URL du serveur Python (FastAPI avec Uvicorn)
+    let isEditing = false; // Booléen pour savoir si on est en mode édition ou création
+
+    // ============================================================
+    // 1. FONCTION : RÉCUPÉRER TOUS LES FILMS (GET)
+    // ============================================================
+    // Cette fonction appelle l'API pour récupérer tous les films
+    async function fetchFilms() {
+        // Récupère le nombre de films à afficher (sélection de l'utilisateur)
+        const limit = document.getElementById('limit').value;
+        
+        try {
+            // Effectue un appel GET à l'API avec le paramètre limit
+            // Exemple : http://127.0.0.1:8000/films?limit=10
+            const response = await fetch(`${API_URL}/films?limit=${limit}`);
+            
+            // Convertit la réponse JSON en objet JavaScript
+            const films = await response.json();
+            
+            // Récupère le tableau HTML où on va afficher les films
+            const listElement = document.getElementById('moviesList');
+            
+            // Vide le tableau avant de le remplir avec les nouvelles données
+            listElement.innerHTML = '';
+
+            // Boucle sur chaque film reçu de l'API
+            films.forEach(film => {
+                // Crée une ligne HTML pour chaque film avec les boutons Modifier et Supprimer
+                listElement.innerHTML += `
+                    <tr>
+                        <td>${film.idmovies}</td>
+                        <td><strong>${film.titleV2}</strong></td>
+                        <td>${film.categorie || '-'}</td>
+                        <td>${film.date || '-'}</td>
+                        <td>${film.rating || 0}/10</td>
+                        <td>
+                            <!-- Bouton pour modifier : envoie l'ID et les données du film à la fonction editFilm() -->
+                            <button class="btn-edit" onclick="editFilm('${film.idmovies}', '${escape(JSON.stringify(film))}')">Modifier</button>
+                            <!-- Bouton pour supprimer : envoie l'ID du film à la fonction deleteFilm() -->
+                            <button class="btn-delete" onclick="deleteFilm('${film.idmovies}')">Supprimer</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        } catch (error) {
+            // En cas d'erreur (serveur non accessible), affiche un message d'erreur
+            showStatus("Erreur de connexion à l'API. Vérifiez que votre serveur Python tourne.", "error");
+        }
+    }
+
+    // ============================================================
+    // 2. FONCTION : CRÉER OU MODIFIER UN FILM (POST ou PUT)
+    // ============================================================
+    // Cette fonction envoie les données du formulaire à l'API
+    // - POST pour créer un nouveau film
+    // - PUT pour mettre à jour un film existant
+    async function saveFilm() {
+        // Récupère toutes les données saisies dans le formulaire
+        const filmData = {
+            idmovies: document.getElementById('idmovies').value,
+            titleV2: document.getElementById('titleV2').value,
+            titleV1: document.getElementById('titleV2').value, // Par défaut, titleV1 = titleV2
+            categorie: document.getElementById('categorie').value,
+            date: parseInt(document.getElementById('date').value) || 0, // Convertit en nombre entier
+            duration: parseInt(document.getElementById('duration').value) || 0,
+            genres: document.getElementById('genres').value,
+            rating: parseFloat(document.getElementById('rating').value) || 0, // Convertit en nombre décimal
+            votes: parseInt(document.getElementById('votes').value) || 0,
+            adult: 0 // Champ obligatoire pour l'API
+        };
+
+        // Validation : l'ID et le Titre sont obligatoires
+        if (!filmData.idmovies || !filmData.titleV2) {
+            alert("L'ID et le Titre sont obligatoires !");
+            return; // Arrête la fonction si validation échouée
+        }
+
+        // Détermine la méthode HTTP et l'URL selon le mode (création ou modification)
+        const method = isEditing ? 'PUT' : 'POST'; // PUT pour modifier, POST pour créer
+        const url = isEditing ? `${API_URL}/films/${filmData.idmovies}` : `${API_URL}/films`;
+
+        try {
+            // Effectue l'appel API avec les données du film
+            const response = await fetch(url, {
+                method: method,
+                headers: { 'Content-Type': 'application/json' }, // Indique que c'est du JSON
+                body: JSON.stringify(filmData) // Convertit l'objet en JSON
+            });
+
+            // Vérifie si la réponse est correcte (code 200, 201, etc.)
+            if (response.ok) {
+                // Affiche un message de succès différent selon le mode
+                showStatus(isEditing ? "Film mis à jour !" : "Film ajouté avec succès !", "success");
+                resetForm(); // Réinitialise le formulaire
+                fetchFilms(); // Actualise la liste des films
+            } else {
+                // En cas d'erreur, récupère le message d'erreur de l'API
+                const err = await response.json();
+                showStatus("Erreur : " + JSON.stringify(err.detail), "error");
+            }
+        } catch (error) {
+            // En cas d'erreur de connexion, affiche un message
+            showStatus("Impossible de contacter le serveur.", "error");
+        }
+    }
+
+    // ============================================================
+    // 3. FONCTION : SUPPRIMER UN FILM (DELETE)
+    // ============================================================
+    // Cette fonction appelle l'API pour supprimer un film
+    async function deleteFilm(id) {
+        // Demande une confirmation à l'utilisateur avant de supprimer
+        if (!confirm(`Voulez-vous vraiment supprimer le film ${id} ?`)) return;
+
+        try {
+            // Effectue un appel DELETE à l'API avec l'ID du film
+            const response = await fetch(`${API_URL}/films/${id}`, { method: 'DELETE' });
+            
+            // Si la suppression a réussi, actualise la liste
+            if (response.ok) {
+                showStatus("Film supprimé.", "success");
+                fetchFilms(); // Recharge la liste des films
+            }
+        } catch (error) {
+            // En cas d'erreur, affiche un message
+            showStatus("Erreur lors de la suppression.", "error");
+        }
+    }
+
+    // ============================================================
+    // FONCTIONS UTILITAIRES (UI - Interface Utilisateur)
+    // ============================================================
+
+    // FONCTION : Remplir le formulaire avec les données du film à modifier
+    function editFilm(id, filmEscaped) {
+        // Décode et convertit les données du film depuis le format JSON
+        const film = JSON.parse(unescape(filmEscaped));
+        
+        // Active le mode édition
+        isEditing = true;
+        
+        // Change le titre du formulaire pour indiquer qu'on modifie
+        document.getElementById('form-title').innerText = "Modifier le film : " + id;
+        
+        // Change le texte et la couleur du bouton submit
+        document.getElementById('submit-btn').innerText = "Mettre à jour en DB";
+        document.getElementById('submit-btn').style.backgroundColor = "#ffc107"; // Couleur orange
+        document.getElementById('submit-btn').style.color = "black";
+        
+        // Remplit tous les champs du formulaire avec les données du film
+        document.getElementById('idmovies').value = film.idmovies;
+        document.getElementById('idmovies').disabled = true; // Empêche de modifier l'ID
+        document.getElementById('titleV2').value = film.titleV2;
+        document.getElementById('categorie').value = film.categorie || '';
+        document.getElementById('date').value = film.date || '';
+        document.getElementById('duration').value = film.duration || '';
+        document.getElementById('genres').value = film.genres || '';
+        document.getElementById('rating').value = film.rating || '';
+        document.getElementById('votes').value = film.votes || '';
+    }
+
+    // FONCTION : Réinitialiser le formulaire (mode création)
+    function resetForm() {
+        // Désactive le mode édition
+        isEditing = false;
+        
+        // Remet le formulaire en mode création
+        document.getElementById('form-title').innerText = "Ajouter un nouveau film";
+        document.getElementById('submit-btn').innerText = "Créer le film en DB";
+        document.getElementById('submit-btn').style.backgroundColor = "#28a745"; // Couleur verte
+        document.getElementById('submit-btn').style.color = "white";
+        
+        // Réactive le champ ID (pour pouvoir en saisir un nouveau)
+        document.getElementById('idmovies').disabled = false;
+        
+        // Vide tous les champs de saisie du formulaire
+        const inputs = document.querySelectorAll('.form-grid input');
+        inputs.forEach(input => input.value = '');
+    }
+
+    // FONCTION : Afficher un message de statut (succès ou erreur)
+    function showStatus(msg, type) {
+        // Récupère l'élément HTML qui affiche les messages
+        const statusDiv = document.getElementById('status');
+        
+        // Affiche le message
+        statusDiv.innerText = msg;
+        
+        // Applique la classe CSS correspondante au type (success ou error)
+        statusDiv.className = `status ${type}`;
+        
+        // Masque le message automatiquement après 5 secondes (5000 ms)
+        setTimeout(() => { statusDiv.style.display = 'none'; }, 5000);
+    }
+
+    // ============================================================
+    // INITIALISATION
+    // ============================================================
+    // Au chargement de la page, récupère et affiche la liste des films
+    window.onload = fetchFilms;
+</script>
+
+</body>
+</html>
