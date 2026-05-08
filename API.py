@@ -109,3 +109,10 @@ def supprimer_un_film(id_movie: str, db: Session = Depends(get_db)):
     db.delete(db_film)
     db.commit()
     return {"message": f"Le film {id_movie} a été supprimé"}
+
+# Pour lien avec "movie_choice.py"
+@app.post("/recommend")
+def get_recommendations(preferences: dict, db: Session = Depends(get_db)):
+    from movie_choice import recommend_movies
+    movies, json_response = recommend_movies(preferences)
+    return json.loads(json_response)
